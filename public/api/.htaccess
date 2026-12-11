@@ -1,0 +1,7 @@
+# Bloque l'accès direct navigateur à la config SMTP et à PHPMailer
+<FilesMatch "^(config\.php|config\.example\.php)$">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule ^phpmailer/ - [F,L]

@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Peak",
+    "slug": "peak",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0D3B2B"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "fr.clipweb.peak",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "fr.clipweb.peak",
+      "adaptiveIcon": {
+        "backgroundColor": "#0D3B2B",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Peak utilise votre position GPS en direct pour vous situer sur la carte IGN, suivre votre itinéraire et transmettre vos coordonnées aux secours (SOS)."
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Force HTTPS (requis pour la géolocalisation GPS navigateur)
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Laisse passer /api/ sans réécriture SPA
+RewriteRule ^api/ - [L]
+
+# Fallback SPA vers index.html pour les routes inexistantes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
