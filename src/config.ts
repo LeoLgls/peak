@@ -9,6 +9,7 @@ export const BETA_CONFIG = {
   appVersion: '1.0.0-beta.1',
   feedbackEmail: '', // Optionnel (non utilisé tant que l'API serveur est configurée)
   feedbackWebhookUrl: 'https://peak.clip-web.fr/api/feedback.php',
+  androidApkUrl: '/peak-beta.apk',
 };
 
 export type FeedbackCategory = 'bug' | 'map' | 'field' | 'idea';

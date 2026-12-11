@@ -33,6 +33,7 @@ import {
 } from './src/api';
 import { CURATED_HIKES, getCuratedHikesByMassif } from './src/catalog';
 import { FeedbackModal } from './src/components/FeedbackModal';
+import { InstallAppModal } from './src/components/InstallAppModal';
 import { PeakLogo } from './src/components/PeakLogo';
 import { SaveRouteModal } from './src/components/SaveRouteModal';
 import { FeedbackCategory, loadFeedbacks } from './src/config';
@@ -141,6 +142,15 @@ function AppContent() {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [feedbackCat, setFeedbackCat] = useState<FeedbackCategory>('field');
   const [feedbackCount, setFeedbackCount] = useState(0);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+
+  // Only show "Installer l'app" button on Web when not already running as an installed PWA
+  const isStandalonePwa =
+    Platform.OS === 'web' &&
+    typeof window !== 'undefined' &&
+    (window.matchMedia?.('(display-mode: standalone)')?.matches ||
+      (window.navigator as any)?.standalone === true);
+  const showWebInstallBtn = Platform.OS === 'web' && !isStandalonePwa;
   const [saveModalTarget, setSaveModalTarget] = useState<{
     hike: Hike;
     detail: HikeDetail;
@@ -152,6 +162,22 @@ function AppContent() {
 
   // Real-time GPS & Compass
   const gps = useLiveLocation();
+
+  // Inject PWA manifest + iOS Home Screen icon meta tags on Web
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    const ensureTag = (selector: string, tag: string, attrs: Record<string, string>) => {
+      if (document.head.querySelector(selector)) return;
+      const el = document.createElement(tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      document.head.appendChild(el);
+    };
+    ensureTag('link[rel="manifest"]', 'link', { rel: 'manifest', href: '/manifest.json' });
+    ensureTag('link[rel="apple-touch-icon"]', 'link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' });
+    ensureTag('meta[name="apple-mobile-web-app-capable"]', 'meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
+    ensureTag('meta[name="apple-mobile-web-app-title"]', 'meta', { name: 'apple-mobile-web-app-title', content: 'Peak' });
+    ensureTag('meta[name="theme-color"]', 'meta', { name: 'theme-color', content: '#0D3B2B' });
+  }, []);
 
   // Bootstrap persisted data
   useEffect(() => {
@@ -873,6 +899,13 @@ function AppContent() {
                 <Text style={{ color: '#fff', fontSize: 11, fontWeight: '800' }}>● EN DIRECT</Text>
               </Pressable>
             )}
+            {showWebInstallBtn && (
+              <Pressable style={s.installBtn} onPress={() => setInstallModalOpen(true)}>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>
+                  {isWide ? '📲 Télécharger l’app' : '📲 App'}
+                </Text>
+              </Pressable>
+            )}
             {profile && (
               <Pressable
                 style={s.betaBtn}
@@ -1243,6 +1276,14 @@ function AppContent() {
         }
       />
 
+      {/* Web-only Install App Modal (Android APK + iPhone PWA) */}
+      {showWebInstallBtn && (
+        <InstallAppModal
+          visible={installModalOpen}
+          onClose={() => setInstallModalOpen(false)}
+        />
+      )}
+
       {/* Built-in Beta Feedback Modal (offline-safe) */}
       <FeedbackModal
         visible={feedbackOpen}
@@ -1359,6 +1400,12 @@ const s = StyleSheet.create({
     backgroundColor: THEME.primarySoft,
     borderWidth: 1,
     borderColor: THEME.primarySoftBorder,
+  },
+  installBtn: {
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: THEME.primary,
   },
   profileBtn: {
     paddingHorizontal: 12,

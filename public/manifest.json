@@ -1,0 +1,18 @@
+{
+  "name": "Peak — Montagne & Navigation IGN",
+  "short_name": "Peak",
+  "description": "Cartes IGN, itinéraires de randonnée, météo d’altitude, suivi GPS et SOS montagne.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D3B2B",
+  "theme_color": "#0D3B2B",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,3 +1,9 @@
+# Type MIME officiel pour le téléchargement direct de l'APK Android
+AddType application/vnd.android.package-archive .apk
+<FilesMatch "\.apk$">
+  Header set Content-Disposition "attachment"
+</FilesMatch>
+
 RewriteEngine On
 
 # Force HTTPS (requis pour la géolocalisation GPS navigateur)
